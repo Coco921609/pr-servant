@@ -2,19 +2,27 @@
 
 **Préservant** est une application Flutter destinée à accompagner la formation et le suivi des serviteurs au sein de l’Église copte orthodoxe. Elle réunit dans un même espace les cours, les devoirs, les versets et le suivi des présences, avec des accès adaptés au rôle de chaque utilisateur.
 
-## Aperçu réel de l’application
+## Aperçu réel de l’application — toutes les pages
 
-Les captures ci-dessous sont générées automatiquement depuis les widgets Flutter de l’application, dans un viewport mobile de **430 × 932 px**. Elles montrent les écrans réellement exécutés, et non des maquettes dessinées.
+Captures automatiques de l’application Flutter exécutée dans un viewport mobile **430 × 932 px**. Chaque image correspond à une page réelle de l’application.
 
-<p align="center">
-  <img src="docs/screenshots/01-ouverture.png" alt="Écran d’ouverture réel de Préservant" width="250">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/02-connexion.png" alt="Écran réel de connexion et inscription" width="250">
-</p>
+| Ouverture | Accueil |
+|---|---|
+| ![Ouverture](docs/screenshots/01-ouverture.png) | ![Accueil](docs/screenshots/03-accueil.png) |
 
-<p align="center"><em>Ouverture · Connexion et inscription</em></p>
+| Connexion / inscription | Cours |
+|---|---|
+| ![Connexion](docs/screenshots/02-connexion-inscription.png) | ![Cours](docs/screenshots/04-cours.png) |
 
-Les autres espaces (préserviteur, professeur et chef d’église) nécessitent une session authentifiée et des données Supabase. Ils ne sont pas remplacés ici par de fausses captures. Le parcours fonctionnel détaillé est décrit plus bas.
+| Rendre un devoir | Versets |
+|---|---|
+| ![Rendre un devoir](docs/screenshots/05-rendre-devoir.png) | ![Versets](docs/screenshots/06-versets.png) |
+
+| Paramètres | Gestion des absences |
+|---|---|
+| ![Paramètres](docs/screenshots/07-parametres.png) | ![Absences](docs/screenshots/08-gestion-absences.png) |
+
+Les écrans internes sont ouverts individuellement par le banc de capture pour présenter toutes les rubriques sans modifier la navigation ou l’interface. Les contenus nécessitant une session et des données Supabase peuvent apparaître en état vide dans cet aperçu automatisé.
 
 ## Présentation
 
