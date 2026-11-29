@@ -67,8 +67,8 @@ jobs:
               { name: '02-connexion-inscription', screen: 'login', wait: 1800 },
               { name: '03-accueil', screen: 'home', wait: 2500 },
               { name: '04-cours', screen: 'cours', wait: 2200 },
-              { name: '05-rendre-devoir', screen: 'rendu-devoir', wait: 2200 },
-              { name: '06-versets', screen: 'versets', wait: 2200 },
+              { name: '05-rendre-devoir', screen: 'rendu-devoir', wait: 6000 },
+              { name: '06-versets', screen: 'versets', wait: 8000 },
               { name: '07-parametres', screen: 'parametres', wait: 2200 },
               { name: '08-gestion-absences', screen: 'absences', wait: 2200 },
             ];
