@@ -46,6 +46,7 @@ jobs:
       - name: Capture real Flutter screens
         run: |
           mkdir -p docs/screenshots
+          rm -f docs/screenshots/*.png
           npx http-server build/web -p 4173 -s > /tmp/preservant-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
