@@ -2,6 +2,16 @@
 
 **Préservant** est une application Flutter destinée à accompagner la formation et le suivi des serviteurs au sein de l’Église copte orthodoxe. Elle réunit dans un même espace les cours, les devoirs, les versets et le suivi des présences, avec des accès adaptés au rôle de chaque utilisateur.
 
+## Aperçu de l’application
+
+<p align="center">
+  <img src="assets/image/logo.webp" alt="Logo de Préservant" width="220">
+</p>
+
+<p align="center"><em>Préservant — une application dédiée à la formation et au suivi des serviteurs.</em></p>
+
+> Les captures des écrans (connexion, accueil, cours et devoirs) seront ajoutées dans cette section dès qu’elles seront disponibles. L’image ci-dessus présente le logo de l’application, pas une capture de son interface.
+
 ## Présentation
 
 L’application propose une interface aux couleurs inspirées de l’art copte : tons sombres, rouge ocre et détails dorés, motifs d’églises et croix coptes.
