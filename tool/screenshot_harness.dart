@@ -33,8 +33,25 @@ class _ScreenshotApp extends StatelessWidget {
     };
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark(),
-      home: page,
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Ui.violet,
+          brightness: Brightness.dark,
+          primary: Ui.violet,
+          surface: Ui.surface,
+        ),
+        scaffoldBackgroundColor: Ui.bg,
+        cardColor: Ui.surface,
+      ),
+      home: Stack(
+        fit: StackFit.expand,
+        children: [
+          const CopticBackground(),
+          page,
+        ],
+      ),
     );
   }
 }
