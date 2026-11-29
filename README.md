@@ -20,16 +20,45 @@ Elle s’appuie sur **Supabase** pour l’authentification et la synchronisation
 
 ## Fonctionnalités
 
-- **Comptes et profils** : inscription, connexion, gestion des informations personnelles et de la photo de profil.
-- **Gestion par rôles** : espaces et actions adaptés aux préservants, aux professeurs et au chef d’église.
-- **Accueil** : consultation des informations et des cours selon le profil connecté.
-- **Cours** : publication, modification et suppression des cours, avec titre, notes, classe, période et fichier associé.
-- **Rendu des devoirs** : consultation des devoirs et dépôt de fichiers par les préservants ; suivi et gestion des rendus côté encadrants.
-- **Versets** : partage et consultation de versets, avec titre, référence, classe et période.
-- **Gestion des absences** : suivi des présences par date et par classe, avec bilan annuel pour les rôles autorisés.
-- **Paramètres** : modification du profil, des coordonnées et de la photo personnelle.
+L’application distingue trois profils : **Préseviteur (serviteur)**, **Professeur** et **Chef d’église**. Chaque profil dispose d’un espace adapté à ses responsabilités.
 
-Les données sont chargées depuis Supabase afin que les utilisateurs autorisés puissent retrouver les informations partagées.
+### 🙋 Préseviteur / Serviteur
+
+- **Consulter les cours** : accéder aux cours publiés pour sa classe (1ère ou 2ème année), avec les notes et les documents joints.
+- **Rendre les devoirs** : consulter les devoirs proposés, choisir l’enseignant destinataire et envoyer un fichier en réponse.
+- **Consulter les versets** : retrouver les versets partagés dans l’application.
+- **Suivre son espace personnel** : consulter les informations de son compte et modifier son profil, ses coordonnées et sa photo.
+- **Accéder à ses contenus** : retrouver les cours correspondant à sa classe et naviguer par période.
+
+### 👨‍🏫 Professeur
+
+- **Suivre les serviteurs** : consulter la liste des préservants des deux années et accéder aux informations de leur profil.
+- **Publier des cours** : créer des cours avec un titre, des notes, une classe, une période et un fichier joint ; modifier ou supprimer les cours.
+- **Donner des devoirs** : préparer et publier des devoirs, joindre des documents et suivre les travaux envoyés par les serviteurs.
+- **Corriger les rendus** : consulter les fichiers déposés, modifier le suivi d’un rendu et renseigner une note.
+- **Partager des versets** : ajouter des versets avec leur titre, leur référence, leur texte, leur classe et leur période.
+- **Gérer les absences** : consulter les présences et absences par date et par classe, ainsi que le bilan annuel.
+
+*Le professeur consulte les profils des serviteurs ; la modification de leur classe est réservée au chef d’église.*
+
+### ⛪ Chef d’église
+
+Le chef d’église dispose des fonctionnalités d’encadrement des professeurs, avec des possibilités supplémentaires de gestion :
+
+- **Vue d’ensemble des serviteurs** : consulter les préservants et filtrer la liste par 1ère ou 2ème année.
+- **Gérer les classes** : modifier la classe d’un serviteur lorsque sa situation évolue.
+- **Gérer les cours et les devoirs** : accéder aux contenus pédagogiques, aux devoirs et aux rendus.
+- **Suivre les résultats** : consulter les travaux remis et les notes renseignées.
+- **Gérer les versets** : publier et gérer les versets partagés.
+- **Superviser les présences** : consulter les absences du jour et les bilans annuels par classe.
+- **Aider à l’accès aux comptes** : réinitialiser le mot de passe d’un serviteur depuis l’espace réservé au chef d’église.
+
+### Fonctionnalités communes
+
+- **Compte personnel** : inscription, connexion et gestion du profil.
+- **Données synchronisées** : les informations sont enregistrées dans Supabase et accessibles depuis les appareils connectés.
+- **Interface adaptée** : navigation et actions affichées selon le rôle de l’utilisateur.
+
 
 ## Technologies
 
