@@ -4,13 +4,17 @@
 
 ## Aperçu de l’application
 
+Les visuels ci-dessous sont des **maquettes illustratives réalisées à partir du code Flutter de `lib/`**. Ils reprennent la palette copte, les composants et les rubriques présentes dans l’application. Ce ne sont pas des captures d’écran réelles.
+
 <p align="center">
-  <img src="assets/image/logo.webp" alt="Logo de Préservant" width="220">
+  <img src="docs/aperçu/accueil.svg" alt="Aperçu illustratif de l’accueil de Préservant" width="250">
+  &nbsp;&nbsp;
+  <img src="docs/aperçu/cours.svg" alt="Aperçu illustratif de la page des cours" width="250">
+  &nbsp;&nbsp;
+  <img src="docs/aperçu/devoirs.svg" alt="Aperçu illustratif de la remise des devoirs" width="250">
 </p>
 
-<p align="center"><em>Préservant — une application dédiée à la formation et au suivi des serviteurs.</em></p>
-
-> Les captures des écrans (connexion, accueil, cours et devoirs) seront ajoutées dans cette section dès qu’elles seront disponibles. L’image ci-dessus présente le logo de l’application, pas une capture de son interface.
+<p align="center"><em>Accueil · Mes cours · Devoirs &amp; travaux</em></p>
 
 ## Présentation
 
