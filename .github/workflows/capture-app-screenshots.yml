@@ -71,16 +71,19 @@ jobs:
               { name: '07-parametres', screen: 'parametres', wait: 2200 },
               { name: '08-gestion-absences', screen: 'absences', wait: 2200 },
             ];
-            for (const item of screens) {
-              await page.goto(`http://127.0.0.1:4173/?screen=${item.screen}`, { waitUntil: 'networkidle' });
-              await page.waitForTimeout(item.wait);
-              await page.screenshot({
-                path: `docs/screenshots/${item.name}.png`,
-                fullPage: false,
-                animations: 'disabled',
-              });
+            try {
+              for (const item of screens) {
+                await page.goto(`http://127.0.0.1:4173/?screen=${item.screen}`, { waitUntil: 'networkidle' });
+                await page.waitForTimeout(item.wait);
+                await page.screenshot({
+                  path: `docs/screenshots/${item.name}.png`,
+                  fullPage: false,
+                  animations: 'disabled',
+                });
+              }
+            } finally {
+              await browser.close();
             }
-            await browser.close();
             if (errors.length) {
               console.error(errors.join('\\n'));
               process.exit(1);
@@ -89,14 +92,19 @@ jobs:
             console.error(error);
             process.exit(1);
           });
-
+          NODE
 
       - name: Verify screenshot files
         run: |
-          for file in docs/screenshots/*.png; do test -s "$file"; done
-          test "$(find docs/screenshots -maxdepth 1 -name '*.png' | wc -l)" -eq 8
-          file docs/screenshots/*.png
-          test "$(sha256sum docs/screenshots/*.png | cut -d ' ' -f 1 | sort -u | wc -l)" -eq 8
+          set -euo pipefail
+          shopt -s nullglob
+          files=(docs/screenshots/*.png)
+          test "${#files[@]}" -eq 8
+          for file in "${files[@]}"; do
+            test -s "$file"
+          done
+          file "${files[@]}"
+          test "$(sha256sum "${files[@]}" | cut -d ' ' -f 1 | sort -u | wc -l)" -eq 8
 
       - name: Commit screenshots
         run: |
