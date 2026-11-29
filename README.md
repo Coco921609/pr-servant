@@ -2,66 +2,19 @@
 
 **Préservant** est une application Flutter destinée à accompagner la formation et le suivi des serviteurs au sein de l’Église copte orthodoxe. Elle réunit dans un même espace les cours, les devoirs, les versets et le suivi des présences, avec des accès adaptés au rôle de chaque utilisateur.
 
-## Aperçu de l’application
+## Aperçu réel de l’application
 
-Les visuels ci-dessous sont des **maquettes illustratives réalisées à partir du code Flutter de `lib/`**. Ils reprennent la palette copte, les composants et les rubriques présentes dans l’application. Ce ne sont pas des captures d’écran réelles.
+Les captures ci-dessous sont générées automatiquement depuis les widgets Flutter de l’application, dans un viewport mobile de **430 × 932 px**. Elles montrent les écrans réellement exécutés, et non des maquettes dessinées.
 
 <p align="center">
-  <img src="docs/aperçu/accueil.svg" alt="Aperçu illustratif de l’accueil de Préservant" width="250">
+  <img src="docs/screenshots/01-ouverture.png" alt="Écran d’ouverture réel de Préservant" width="250">
   &nbsp;&nbsp;
-  <img src="docs/aperçu/cours.svg" alt="Aperçu illustratif de la page des cours" width="250">
-  &nbsp;&nbsp;
-  <img src="docs/aperçu/devoirs.svg" alt="Aperçu illustratif de la remise des devoirs" width="250">
+  <img src="docs/screenshots/02-connexion.png" alt="Écran réel de connexion et inscription" width="250">
 </p>
 
-<p align="center"><em>Accueil · Mes cours · Devoirs &amp; travaux</em></p>
+<p align="center"><em>Ouverture · Connexion et inscription</em></p>
 
-## ✦ Le parcours de l’application
-
-<p align="center">
-  <strong>17 ÉCRANS ILLUSTRÉS · 1 PAR ÉCRAN · 3 TEMPS DE DÉCOUVERTE</strong><br>
-  <em>De l’ouverture de Préservant à la formation des serviteurs, puis à l’encadrement et au suivi.</em>
-</p>
-
-### 01 / Entrer dans Préservant
-
-<sub>OUVERTURE · CONNEXION · CRÉATION DU COMPTE</sub>
-
-| **01 — Ouverture** | **02 — Connexion** |
-|:---:|:---:|
-| <a href="docs/parcours/01-ouverture.svg"><img src="docs/parcours/01-ouverture.svg" alt="01 — Ouverture de Préservant" width="220"></a> | <a href="docs/parcours/02-connexion.svg"><img src="docs/parcours/02-connexion.svg" alt="02 — Connexion" width="220"></a> |
-| **03 — Choix du profil** | **04 — Identité** |
-| <a href="docs/parcours/03-choix-profil.svg"><img src="docs/parcours/03-choix-profil.svg" alt="03 — Choix du profil" width="220"></a> | <a href="docs/parcours/04-identite.svg"><img src="docs/parcours/04-identite.svg" alt="04 — Informations d’identité" width="220"></a> |
-| **05 — Informations personnelles** | **06 — Sécurité du compte** |
-| <a href="docs/parcours/05-informations.svg"><img src="docs/parcours/05-informations.svg" alt="05 — Informations personnelles" width="220"></a> | <a href="docs/parcours/06-securite.svg"><img src="docs/parcours/06-securite.svg" alt="06 — Sécurisation du compte" width="220"></a> |
-
-### 02 / Le quotidien du préserviteur
-
-<sub>ACCUEIL · COURS · DEVOIRS · VERSETS · PROFIL</sub>
-
-| **07 — Accueil du préserviteur** | **08 — Mes cours** |
-|:---:|:---:|
-| <a href="docs/parcours/07-accueil-preseviteur.svg"><img src="docs/parcours/07-accueil-preseviteur.svg" alt="07 — Accueil du préserviteur" width="220"></a> | <a href="docs/parcours/08-mes-cours.svg"><img src="docs/parcours/08-mes-cours.svg" alt="08 — Mes cours" width="220"></a> |
-| **09 — Rendre un devoir** | **10 — Versets du mois** |
-| <a href="docs/parcours/09-rendre-devoir.svg"><img src="docs/parcours/09-rendre-devoir.svg" alt="09 — Rendre un devoir" width="220"></a> | <a href="docs/parcours/10-versets-mois.svg"><img src="docs/parcours/10-versets-mois.svg" alt="10 — Versets du mois" width="220"></a> |
-| **11 — Paramètres et profil** | |
-| <a href="docs/parcours/11-parametres-profil.svg"><img src="docs/parcours/11-parametres-profil.svg" alt="11 — Paramètres et profil" width="220"></a> | |
-
-### 03 / Encadrer et suivre les serviteurs
-
-<sub>ESPACE PROFESSEUR · PUBLICATION · CORRECTION · PRÉSENCES</sub>
-
-| **12 — Accueil professeur** | **13 — Publication d’un cours** |
-|:---:|:---:|
-| <a href="docs/parcours/12-accueil-professeur.svg"><img src="docs/parcours/12-accueil-professeur.svg" alt="12 — Accueil professeur et liste des préserviteurs" width="220"></a> | <a href="docs/parcours/13-publication-cours.svg"><img src="docs/parcours/13-publication-cours.svg" alt="13 — Publication d’un cours" width="220"></a> |
-| **14 — Devoirs et rendus** | **15 — Gestion des versets** |
-| <a href="docs/parcours/14-devoirs-professeur.svg"><img src="docs/parcours/14-devoirs-professeur.svg" alt="14 — Gestion des devoirs et rendus" width="220"></a> | <a href="docs/parcours/15-gestion-versets.svg"><img src="docs/parcours/15-gestion-versets.svg" alt="15 — Gestion des versets" width="220"></a> |
-| **16 — Appel et gestion des absences** | **17 — Bilan des présences** |
-| <a href="docs/parcours/16-gestion-absences.svg"><img src="docs/parcours/16-gestion-absences.svg" alt="16 — Appel et gestion des absences" width="220"></a> | <a href="docs/parcours/17-bilan-absences.svg"><img src="docs/parcours/17-bilan-absences.svg" alt="17 — Bilan des présences et absences" width="220"></a> |
-
-<p align="center">
-  <sub>Ces visuels sont des maquettes illustratives réalisées à partir des écrans et composants de <code>lib/login.dart</code> et <code>lib/app.dart</code>. Les textes et profils affichés servent d’exemples ; il ne s’agit pas de captures d’écran réelles ni de données issues des comptes.</sub>
-</p>
+Les autres espaces (préserviteur, professeur et chef d’église) nécessitent une session authentifiée et des données Supabase. Ils ne sont pas remplacés ici par de fausses captures. Le parcours fonctionnel détaillé est décrit plus bas.
 
 ## Présentation
 
