@@ -1,0 +1,110 @@
+name: Capture real app screens
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/screenshots/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preservant-app-screenshots
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build screenshot harness
+        run: flutter build web --release --base-href "/" -t tool/screenshot_harness.dart
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright and server
+        run: |
+          npm install --no-save playwright http-server
+          npx playwright install --with-deps chromium
+
+      - name: Capture real Flutter screens
+        run: |
+          mkdir -p docs/screenshots
+          npx http-server build/web -p 4173 -s > /tmp/preservant-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node <<'NODE'
+          const { chromium } = require('playwright');
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({
+              viewport: { width: 430, height: 932 },
+              deviceScaleFactor: 1,
+              isMobile: true,
+              hasTouch: true,
+            });
+
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+
+            for (const item of [
+              { name: '01-ouverture', screen: 'opening', wait: 900 },
+              { name: '02-connexion', screen: 'login', wait: 1400 },
+            ]) {
+              await page.goto(`http://127.0.0.1:4173/?screen=${item.screen}`, {
+                waitUntil: 'networkidle',
+              });
+              await page.waitForTimeout(item.wait);
+              await page.screenshot({
+                path: `docs/screenshots/${item.name}.png`,
+                fullPage: false,
+                animations: 'disabled',
+              });
+            }
+
+            await browser.close();
+            if (errors.length) {
+              console.error(errors.join('\n'));
+              process.exit(1);
+            }
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Verify screenshot files
+        run: |
+          test -s docs/screenshots/01-ouverture.png
+          test -s docs/screenshots/02-connexion.png
+          file docs/screenshots/*.png
+          test "$(sha256sum docs/screenshots/*.png | cut -d ' ' -f 1 | sort -u | wc -l)" -eq 2
+
+      - name: Commit screenshots
+        run: |
+          if [ -n "$(git status --porcelain docs/screenshots)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/screenshots/*.png
+            git commit -m "docs: update real app screenshots"
+            git push
+          else
+            echo "Screenshots are already up to date."
+          fi
