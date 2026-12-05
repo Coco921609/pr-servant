@@ -631,7 +631,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   // ---------------------------------------------------------------------------
-  // Logique (inchangée)
+  // Logique
   // ---------------------------------------------------------------------------
 
   String _getInternalAuthIdentifier(String prenom) {
@@ -905,7 +905,8 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     final internalAuth = _getInternalAuthIdentifier(prenom);
-    String? dateNaissanceSanitized = (dateNaissance.trim().isEmpty || dateNaissance.contains('null')) ? null : dateNaissance;
+    final String? dateNaissanceSanitized =
+    (dateNaissance.trim().isEmpty || dateNaissance.contains('null')) ? null : dateNaissance.trim();
 
     try {
       // La photo est envoyée APRÈS la création du compte : à ce moment-là
@@ -920,10 +921,10 @@ class _LoginScreenState extends State<LoginScreen> {
         'role': finalRole,
         'classe': classe,
         'pere_confesseur': pereConfesseur ?? '',
-        'adresse': adresse.isEmpty ? '' : adresse,
-        'ville': ville.isEmpty ? '' : ville,
-        'code_postal': codePostal.isEmpty ? '' : codePostal,
-        'date_naissance': dateNaissanceSanitized,
+        'adresse': adresse,
+        'ville': ville,
+        'code_postal': codePostal,
+        'date_naissance': dateNaissanceSanitized ?? '',
         'photo_url': '',
         'access_code': currentAccessCode,
       };
@@ -934,7 +935,8 @@ class _LoginScreenState extends State<LoginScreen> {
         data: metadata,
       );
 
-      if (response.user != null) {
+      final user = response.user;
+      if (user != null) {
         if (_selectedImage != null) {
           photoUrl = await _uploadImageToSupabase(prenom);
           if (photoUrl == null) photoFailed = true;
@@ -942,7 +944,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
         try {
           final Map<String, dynamic> profileData = {
-            'id': response.user!.id,
+            'id': user.id,
             'nom': nom,
             'prenom': prenom,
             'telephone': telephone,
@@ -970,7 +972,7 @@ class _LoginScreenState extends State<LoginScreen> {
             await Supabase.instance.client
                 .from('profiles')
                 .update({'photo_url': photoUrl})
-                .eq('id', response.user!.id);
+                .eq('id', user.id);
             photoSaved = true;
           } catch (e) {
             debugPrint('Erreur enregistrement photo (profil) : $e');
@@ -984,10 +986,8 @@ class _LoginScreenState extends State<LoginScreen> {
           }
           if (!photoSaved) photoFailed = true;
         }
-      }
 
-      if (mounted) {
-        if (response.user != null) {
+        if (mounted) {
           _showSnack(
             photoFailed
                 ? 'Compte créé, mais la photo n\'a pas pu être enregistrée. Ajoutez-la dans Paramètres.'
@@ -998,12 +998,29 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       }
     } on AuthException catch (e) {
+      // Diagnostic détaillé dans la console Flutter pour identifier une erreur
+      // Auth/Database déclenchée côté Supabase (ex. trigger SQL sur auth.users).
+      debugPrint('SUPABASE SIGN UP - message: ${e.message}');
+      debugPrint('SUPABASE SIGN UP - statusCode: ${e.statusCode}');
+      debugPrint('SUPABASE SIGN UP - code: ${e.code}');
       String errorMessage = e.message;
       if (errorMessage.toLowerCase().contains('already registered')) {
         errorMessage = 'Ce compte existe déjà. Veuillez vous connecter.';
+      } else if (e.code == 'unexpected_failure' ||
+          errorMessage.toLowerCase().contains('database error saving new user')) {
+        errorMessage =
+        'Erreur base de données lors de la création (vérifiez le trigger SQL sur auth.users / table profiles).';
       }
       _showSnack(errorMessage, color: Colors.red.shade700);
-    } catch (e) {
+    } on PostgrestException catch (e) {
+      debugPrint('SUPABASE PROFILES - message: ${e.message}');
+      debugPrint('SUPABASE PROFILES - code: ${e.code}');
+      debugPrint('SUPABASE PROFILES - details: ${e.details}');
+      debugPrint('SUPABASE PROFILES - hint: ${e.hint}');
+      _showSnack('Erreur base de données : ${e.message}', color: Colors.red.shade700);
+    } catch (e, stackTrace) {
+      debugPrint('SUPABASE SIGN UP - erreur inattendue: $e');
+      debugPrintStack(stackTrace: stackTrace);
       _showSnack('Erreur : $e', color: Colors.red.shade700);
     } finally {
       if (mounted) setState(() => _isLoading = false);

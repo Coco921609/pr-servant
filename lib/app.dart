@@ -857,8 +857,14 @@ class SoftButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed: onPressed,
       icon: Icon(icon, size: 20),
-      label: Flexible(
-        child: Text(label, overflow: TextOverflow.ellipsis),
+      // Le Row évite deux Flexible directement imbriqués.
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(label, overflow: TextOverflow.ellipsis),
+          ),
+        ],
       ),
       style: OutlinedButton.styleFrom(
         foregroundColor: Ui.violetSoft,
@@ -1992,6 +1998,8 @@ class _GeneralHomeState extends ConsumerState<GeneralHome> {
   }
 
   Future<void> _signOut() async {
+    ref.read(navigationIndexProvider.notifier).reset();
+    await ref.read(userAvatarProvider.notifier).clearAvatar();
     await _supabase.auth.signOut();
     globalUserRole = null;
     if (mounted) {
@@ -3406,13 +3414,26 @@ class _CoursProfsPageState extends State<CoursProfsPage> {
 
     try {
       final currentClasse = _classesProfs[_selectedTabYearIndex];
+      // Le fichier est envoyé en ligne pour que les élèves puissent l'ouvrir.
+      String? fileUrl = _selectedFilePath;
+      if (fileUrl != null &&
+          fileUrl.isNotEmpty &&
+          !fileUrl.startsWith('http')) {
+        final uid = _supabase.auth.currentUser?.id ?? 'anonyme';
+        final safe = (_selectedFileName ?? 'fichier')
+            .replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+        final path = '$uid/${DateTime.now().millisecondsSinceEpoch}_$safe';
+        await _supabase.storage.from('devoirs').upload(path, File(fileUrl));
+        fileUrl = _supabase.storage.from('devoirs').getPublicUrl(path);
+      }
+
       final payload = {
         'titre': _titreController.text.trim(),
         'notes': _notesController.text.trim(),
         'prof_prenom': _userPrenom,
         'classe': currentClasse,
         'file_name': _selectedFileName,
-        'file_path': _selectedFilePath,
+        'file_path': fileUrl,
         'month': _selectedMonthIndex,
         'year': _selectedYear,
       };
@@ -3450,7 +3471,7 @@ class _CoursProfsPageState extends State<CoursProfsPage> {
 
   void _editCours(Map<String, dynamic> c) {
     setState(() {
-      _editingCoursId = c['id'];
+      _editingCoursId = c['id']?.toString();
       _titreController.text = c['titre'] ?? '';
       _notesController.text = c['notes'] ?? '';
       _profPrenomController.text = _userPrenom;
@@ -3714,7 +3735,7 @@ class _CoursProfsPageState extends State<CoursProfsPage> {
               fileName: c['file_name']?.toString(),
               onFile: () => _openPath(c['file_path']),
               onEdit: () => _editCours(c),
-              onDelete: () => _deleteCours(coursId),
+              onDelete: () => _deleteCours(coursId.toString()),
             );
           }),
       ],
@@ -4364,7 +4385,9 @@ class _RenduCoursTabState extends State<RenduCoursTab> {
       final destName = d['destinataire'];
       try {
         _selectedPreservant = _preservantsList.firstWhere(
-              (p) => '${p['prenom'] ?? ''} ${p['nom'] ?? ''}' == destName,
+              (p) =>
+          '${p['prenom'] ?? ''} ${p['nom'] ?? ''}'.trim() == destName &&
+              _classeOf(p['classe']) == _selectedClasse,
         );
       } catch (_) {
         _selectedPreservant = null;
@@ -4745,6 +4768,9 @@ class _RenduCoursTabState extends State<RenduCoursTab> {
 
       final destinataire = d['destinataire'] ?? 'Tous les préseviteurs';
       bool matchDest = destinataire == 'Tous les préseviteurs' ||
+          (d['destinataireId'] != null &&
+              d['destinataireId'].toString() ==
+                  _supabase.auth.currentUser?.id) ||
           destinataire.toString().toLowerCase() ==
               _studentName.toLowerCase() ||
           _studentName
@@ -5328,6 +5354,8 @@ class _ParametresPageState extends ConsumerState<ParametresPage> {
           } else {
             if (_classesList.contains(c)) {
               _classe = c;
+            } else if (c != null && c.toString().isNotEmpty) {
+              _classe = _classeOf(c);
             }
           }
 
