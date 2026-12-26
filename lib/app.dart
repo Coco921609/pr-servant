@@ -6026,9 +6026,6 @@ class _GestionAbsencePageState extends State<GestionAbsencePage> {
 
   void _error(String message) => Ui.snack(context, message, Ui.danger);
 
-  static const String _tableHint =
-      'Chargement impossible. Vérifiez que la table « absences » existe dans Supabase.';
-
   Future<void> _loadStudents() async {
     try {
       final res = await _supabase
@@ -6057,8 +6054,9 @@ class _GestionAbsencePageState extends State<GestionAbsencePage> {
       }
       setState(() => _dayRecords = map);
     } catch (e) {
+      // Ne pas afficher de bannière rouge pendant le chargement.
+      // L'erreur technique reste disponible dans la console pour le diagnostic.
       debugPrint('Erreur chargement absences du jour : $e');
-      if (mounted) _error(_tableHint);
     } finally {
       if (mounted && wanted == _isoSelected) {
         setState(() => _loadingDay = false);
