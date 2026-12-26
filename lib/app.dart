@@ -1585,13 +1585,6 @@ class _PreservantPageState extends ConsumerState<PreservantPage> {
         'icon': Icons.format_quote_rounded,
         'color': Color(0xFFFF8FB8)
       },
-      if (_isTeacher(_userRole))
-        {
-          'index': 5,
-          'title': 'Gestion absence',
-          'icon': Icons.fact_check_rounded,
-          'color': Ui.success
-        },
       {
         'index': 4,
         'title': 'Paramètres',
@@ -1606,9 +1599,6 @@ class _PreservantPageState extends ConsumerState<PreservantPage> {
       const RenduCoursTab(),
       const VersetsPage(),
       const ParametresPage(),
-      _isTeacher(_userRole)
-          ? GestionAbsencePage(role: _userRole)
-          : const SizedBox.shrink(),
     ];
 
     final avatar = _imageFromUrl(userPhotoUrl);
