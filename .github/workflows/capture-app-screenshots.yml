@@ -46,7 +46,7 @@ jobs:
       - name: Capture real Flutter screens
         run: |
           mkdir -p docs/screenshots
-          rm -f docs/screenshots/*.png
+          rm -f docs/screenshots/08-gestion-absences.png
           npx http-server build/web -p 4173 -s > /tmp/preservant-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
@@ -63,13 +63,6 @@ jobs:
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
             const screens = [
-              { name: '01-ouverture', screen: 'opening', wait: 1000 },
-              { name: '02-connexion-inscription', screen: 'login', wait: 1800 },
-              { name: '03-accueil', screen: 'home', wait: 2500 },
-              { name: '04-cours', screen: 'cours', wait: 2200 },
-              { name: '05-rendre-devoir', screen: 'rendu-devoir', wait: 6000 },
-              { name: '06-versets', screen: 'versets', wait: 8000 },
-              { name: '07-parametres', screen: 'parametres', wait: 2200 },
               { name: '08-gestion-absences', screen: 'absences', wait: 2200 },
             ];
             try {
@@ -99,31 +92,17 @@ jobs:
       - name: Verify screenshot files
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          files=(docs/screenshots/*.png)
-          echo "PNG count: ${#files[@]}"
-          printf '%s\\n' "${files[@]}"
-          for file in "${files[@]}"; do
-            test -s "$file"
-          done
-          if [ "${#files[@]}" -ne 8 ]; then
-            echo "Expected 8 PNG files but found ${#files[@]}"
-            exit 1
-          fi
-          file "${files[@]}"
-          unique_hashes="$(sha256sum "${files[@]}" | cut -d ' ' -f 1 | sort -u | wc -l)"
-          echo "Distinct image count: $unique_hashes"
-          if [ "$unique_hashes" -ne 8 ]; then
-            echo "Expected 8 distinct screenshots"
-            exit 1
-          fi
+          file="docs/screenshots/08-gestion-absences.png"
+          test -s "$file"
+          file "$file"
+          echo "Gestion des absences screenshot generated successfully."
 
       - name: Commit screenshots
         run: |
           if [ -n "$(git status --porcelain docs/screenshots)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/screenshots/*.png
+            git add docs/screenshots/08-gestion-absences.png
             git commit -m "docs: update real app screenshots"
             git push
           else
